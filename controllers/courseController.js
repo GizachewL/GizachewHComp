@@ -36,7 +36,8 @@ exports.createCourse = async (req, res) => {
   try {
     const course = await Course.create({
       ...req.body,
-      instructor: req.user.name || 'EduHub Instructor'
+      instructor: req.user?.name || 'EduHub Instructor',
+      isPublished: true
     });
     res.status(201).json({ success: true, data: course });
   } catch (error) {
@@ -87,7 +88,6 @@ exports.enrollCourse = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Course not found' });
     }
 
-    // Check if already enrolled
     const existing = await Enrollment.findOne({
       user: req.user.id,
       course: course._id
@@ -102,7 +102,6 @@ exports.enrollCourse = async (req, res) => {
       course: course._id
     });
 
-    // Increment enrolled count
     course.enrolledCount = (course.enrolledCount || 0) + 1;
     await course.save();
 

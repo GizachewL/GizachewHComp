@@ -12,14 +12,18 @@ const {
 } = require('../controllers/courseController');
 const { protect, authorize } = require('../middleware/auth');
 
-// Public
+// Public routes
 router.get('/', getCourses);
-router.get('/:id', getCourse);
 
-// Protected - student/instructor
-router.post('/:id/enroll', protect, enrollCourse);
+// Protected specific routes (must come before /:id)
 router.get('/my/enrollments', protect, getMyEnrollments);
 router.put('/enrollments/:id/progress', protect, updateProgress);
+
+// Public single course
+router.get('/:id', getCourse);
+
+// Protected actions
+router.post('/:id/enroll', protect, enrollCourse);
 
 // Instructor / Admin only
 router.post('/', protect, authorize('instructor', 'admin'), createCourse);
