@@ -21,7 +21,7 @@
         <span class="logo-text">EduHub</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
 
@@ -101,21 +101,26 @@
   <section id="home" class="hero">
     <div class="hero-bg"></div>
     <div class="container hero-content">
-      <div class="hero-badge">🌍 Global Learning Platform</div>
-      <h1>Learn Without<br><span class="gradient-text">Limits</span></h1>
+      <div class="hero-badge">A learning space for curious minds</div>
+      <h1>Make room for<br><span class="gradient-text">what's next.</span></h1>
       <p class="hero-subtitle">
-        Access world-class courses, share knowledge, join a global community of learners and educators.
-        Education for everyone, everywhere.
+        Find a course, explore useful resources, and build skills one step at a time.
+        Start wherever you are. Keep going at your own pace.
       </p>
       <div class="hero-cta">
-        <a href="#courses" class="btn btn-primary">Explore Courses</a>
+        <a href="#courses" class="btn btn-primary">Explore courses <span aria-hidden="true">→</span></a>
         <button class="btn btn-outline" id="heroSignupBtn">Get Started Free</button>
       </div>
+      <form class="hero-search" id="courseSearchForm" role="search">
+        <label class="sr-only" for="heroCourseSearch">Search courses and subjects</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="heroCourseSearch" type="search" placeholder="What would you like to learn?" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
       <div class="hero-stats">
-        <div class="stat"><strong>10K+</strong><span>Learners</span></div>
-        <div class="stat"><strong>500+</strong><span>Courses</span></div>
-        <div class="stat"><strong>50+</strong><span>Countries</span></div>
-        <div class="stat"><strong>Free</strong><span>Access</span></div>
+        <div class="stat"><strong>Learn</strong><span>at your own pace</span></div>
+        <div class="stat"><strong>Explore</strong><span>courses and resources</span></div>
+        <div class="stat"><strong>Grow</strong><span>one step at a time</span></div>
       </div>
     </div>
   </section>
@@ -125,7 +130,7 @@
     <div class="container">
       <div class="section-header">
         <h2>Why EduHub?</h2>
-        <p>Everything you need to learn, teach, and grow — in one beautiful platform.</p>
+        <p>A simple place to discover learning opportunities and keep your momentum.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card">
@@ -146,12 +151,12 @@
         <div class="feature-card">
           <div class="feature-icon">🤝</div>
           <h3>Global Community</h3>
-          <p>Connect with learners and educators worldwide. Ask questions, share insights, grow together.</p>
+          <p>Contribute useful learning materials and help make knowledge easier to discover.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🏆</div>
-          <h3>Certificates</h3>
-          <p>Earn verifiable certificates upon course completion to showcase your skills.</p>
+          <div class="feature-icon">📈</div>
+          <h3>Track your progress</h3>
+          <p>Keep an eye on your enrollments and course progress from your personal dashboard.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">📱</div>
@@ -167,7 +172,12 @@
     <div class="container">
       <div class="section-header">
         <h2>Popular Courses</h2>
-        <p>Start learning today with our most loved courses.</p>
+        <p>Browse subjects, find a good fit, and start learning.</p>
+      </div>
+      <div class="course-search">
+        <label class="sr-only" for="courseSearch">Search courses</label>
+        <input id="courseSearch" type="search" placeholder="Search by topic, title, or skill..." autocomplete="off">
+        <span aria-hidden="true">⌕</span>
       </div>
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">All</button>
@@ -192,29 +202,29 @@
           <div class="path-number">01</div>
           <h3>Full-Stack Web Development</h3>
           <p>HTML → CSS → JavaScript → React → Node.js → Databases → Deployment</p>
-          <div class="path-meta"><span>12 Courses</span><span>~6 months</span></div>
-          <a href="#" class="path-link">Start Path →</a>
+          <div class="path-meta"><span>Start with a beginner course</span></div>
+          <button type="button" class="path-link" data-path-filter="tech">Explore technology →</button>
         </div>
         <div class="path-card">
           <div class="path-number">02</div>
           <h3>Data Science & AI</h3>
           <p>Python → Statistics → Machine Learning → Deep Learning → Projects</p>
-          <div class="path-meta"><span>10 Courses</span><span>~8 months</span></div>
-          <a href="#" class="path-link">Start Path →</a>
+          <div class="path-meta"><span>Build skills in data and technology</span></div>
+          <button type="button" class="path-link" data-path-filter="science">Explore science →</button>
         </div>
         <div class="path-card">
           <div class="path-number">03</div>
           <h3>Digital Marketing</h3>
           <p>SEO → Content → Social Media → Analytics → Advertising → Strategy</p>
-          <div class="path-meta"><span>8 Courses</span><span>~4 months</span></div>
-          <a href="#" class="path-link">Start Path →</a>
+          <div class="path-meta"><span>Learn practical business skills</span></div>
+          <button type="button" class="path-link" data-path-filter="business">Explore business →</button>
         </div>
         <div class="path-card">
           <div class="path-number">04</div>
           <h3>English Mastery</h3>
           <p>Beginner → Intermediate → Advanced → Business English → Fluency</p>
-          <div class="path-meta"><span>9 Courses</span><span>~5 months</span></div>
-          <a href="#" class="path-link">Start Path →</a>
+          <div class="path-meta"><span>Practice a language at your pace</span></div>
+          <button type="button" class="path-link" data-path-filter="language">Explore languages →</button>
         </div>
       </div>
     </div>
@@ -224,8 +234,8 @@
   <section id="resources" class="resources">
     <div class="container">
       <div class="section-header">
-        <h2>Resource Library</h2>
-        <p>Free educational materials shared by the community.</p>
+        <h2>Resource library</h2>
+        <p>Discover study notes and learning materials shared with EduHub.</p>
       </div>
       <div class="filter-bar">
         <select id="categoryFilter">
@@ -244,8 +254,8 @@
       </div>
 
       <div class="upload-section">
-        <h3>Share Your Knowledge</h3>
-        <p>Upload a resource and help thousands of learners.</p>
+        <h3>Share a learning resource</h3>
+        <p>Add a useful resource for other learners to discover.</p>
         <form class="upload-form" id="uploadForm">
           <div class="form-row">
             <div class="form-group">
@@ -283,6 +293,11 @@
             </div>
           </div>
           <div class="form-group">
+            <label for="url">Resource link</label>
+            <input type="url" id="url" name="url" placeholder="https://example.com/learning-resource">
+            <small class="form-hint">Add a public link to the material. Direct file uploads are not supported yet.</small>
+          </div>
+          <div class="form-group">
             <label for="description">Description *</label>
             <textarea id="description" name="description" rows="3" placeholder="Describe the resource..." required></textarea>
           </div>
@@ -307,9 +322,9 @@
           <p>Start exploring courses to enroll.</p>
         </div>
         <div class="dashboard-card">
-          <h3>🏆 Certificates</h3>
+          <h3>✅ Completed courses</h3>
           <p class="dashboard-number">0</p>
-          <p>Complete courses to earn certificates.</p>
+          <p>Your finished learning journeys.</p>
         </div>
         <div class="dashboard-card">
           <h3>📈 Progress</h3>
@@ -329,24 +344,24 @@
   <section id="community" class="community">
     <div class="container">
       <div class="section-header">
-        <h2>Join the Community</h2>
-        <p>Learn together with thousands of students and educators worldwide.</p>
+        <h2>Learning works better together</h2>
+        <p>Small, practical steps can turn a new interest into a lasting skill.</p>
       </div>
       <div class="community-grid">
         <div class="community-card">
-          <div class="community-icon">💬</div>
-          <h3>Discussion Forums</h3>
-          <p>Ask questions, share solutions, and help others in subject-specific forums.</p>
+          <div class="community-icon">🔎</div>
+          <h3>Find your next topic</h3>
+          <p>Search courses and browse subjects to find a useful place to begin.</p>
         </div>
         <div class="community-card">
-          <div class="community-icon">👥</div>
-          <h3>Study Groups</h3>
-          <p>Form or join study groups for accountability and collaborative learning.</p>
+          <div class="community-icon">📚</div>
+          <h3>Build a learning habit</h3>
+          <p>Move through courses at your own pace and revisit your progress in your dashboard.</p>
         </div>
         <div class="community-card">
-          <div class="community-icon">📅</div>
-          <h3>Live Events</h3>
-          <p>Attend webinars, workshops and live Q&A sessions with experts.</p>
+          <div class="community-icon">🌱</div>
+          <h3>Share what helps</h3>
+          <p>Contribute useful study resources and make learning easier for someone else.</p>
         </div>
       </div>
     </div>
@@ -356,27 +371,27 @@
   <section id="instructors" class="instructors">
     <div class="container">
       <div class="section-header">
-        <h2>Featured Instructors</h2>
-        <p>Learn from passionate educators around the world.</p>
+        <h2>Teach what you know</h2>
+        <p>EduHub welcomes educators who want to share what they know.</p>
       </div>
       <div class="instructors-grid">
         <div class="instructor-card">
           <div class="instructor-avatar">GH</div>
-          <h3>Gizachew H.</h3>
-          <p class="instructor-role">Founder & Lead Educator</p>
-          <p>Passionate about making quality education accessible to everyone.</p>
+          <h3>For instructors</h3>
+          <p class="instructor-role">Share your expertise</p>
+          <p>Create an instructor account and help build a growing library of learning opportunities.</p>
         </div>
         <div class="instructor-card">
           <div class="instructor-avatar">AM</div>
-          <h3>Coming Soon</h3>
-          <p class="instructor-role">Guest Instructors</p>
-          <p>We are onboarding expert instructors from different fields.</p>
+          <h3>For students</h3>
+          <p class="instructor-role">Stay curious</p>
+          <p>Explore available courses and keep your learning progress together in one place.</p>
         </div>
         <div class="instructor-card">
           <div class="instructor-avatar">+</div>
-          <h3>Become an Instructor</h3>
-          <p class="instructor-role">Share Your Knowledge</p>
-          <p>Join us and teach thousands of students worldwide.</p>
+          <h3>Get started</h3>
+          <p class="instructor-role">Your next step starts here</p>
+          <p>Join EduHub to explore the platform and discover what's available.</p>
         </div>
       </div>
     </div>
@@ -385,9 +400,9 @@
   <!-- ========== CTA BANNER ========== -->
   <section class="cta-banner">
     <div class="container">
-      <h2>Ready to start learning?</h2>
-      <p>Join EduHub today and unlock unlimited educational resources.</p>
-      <button class="btn btn-white" id="ctaSignupBtn">Get Started for Free</button>
+      <h2>Ready for your next step?</h2>
+      <p>Explore EduHub and find something new to learn today.</p>
+      <button class="btn btn-white" id="ctaSignupBtn">Create your free account</button>
     </div>
   </section>
 

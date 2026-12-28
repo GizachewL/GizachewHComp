@@ -4,9 +4,11 @@ const API_BASE = '/api';
 // ==================== AUTH STATE ====================
 let currentUser = null;
 let myEnrollments = [];
-const token = localStorage.getItem('eduhub_token');
+const getToken = () => localStorage.getItem('eduhub_token');
+let availableCourses = [];
 
 async function checkAuth() {
+  const token = getToken();
   if (!token) return updateAuthUI();
   try {
     const res = await fetch(`${API_BASE}/auth/me`, {
@@ -76,6 +78,7 @@ function updateDashboardStats() {
 }
 
 async function loadMyEnrollments() {
+  const token = getToken();
   if (!token) return;
   try {
     const res = await fetch(`${API_BASE}/courses/my/enrollments`, {
@@ -185,6 +188,7 @@ registerForm?.addEventListener('submit', async (e) => {
     if (json.success) {
       localStorage.setItem('eduhub_token', json.token);
       currentUser = json.user;
+      await loadMyEnrollments();
       msg.textContent = '✓ Account created successfully!';
       msg.className = 'form-message success';
       setTimeout(() => { closeAuthModal(); updateAuthUI(); }, 800);
@@ -242,6 +246,18 @@ async function loadCourses(filter = 'all') {
   } catch (e) {
     courses = filter === 'all' ? fallbackCourses : fallbackCourses.filter(c => c.category === filter);
   }
+
+  availableCourses = courses;
+  renderCourses();
+}
+
+function renderCourses() {
+  const grid = document.getElementById('coursesGrid');
+  if (!grid) return;
+  const search = (document.getElementById('courseSearch')?.value || '').trim().toLowerCase();
+  const courses = availableCourses.filter(course =>
+    `${course.title} ${course.description} ${course.category} ${course.level}`.toLowerCase().includes(search)
+  );
 
   if (courses.length === 0) {
     grid.innerHTML = '<p class="empty-state">No courses found in this category.</p>';
@@ -328,6 +344,27 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
+document.getElementById('courseSearch')?.addEventListener('input', renderCourses);
+document.getElementById('courseSearchForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const search = document.getElementById('heroCourseSearch');
+  const courseSearch = document.getElementById('courseSearch');
+  if (search && courseSearch) {
+    courseSearch.value = search.value;
+    document.querySelector('.filter-btn[data-filter="all"]')?.click();
+    document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+document.querySelectorAll('[data-path-filter]').forEach(button => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.pathFilter;
+    const filterButton = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+    filterButton?.click();
+    document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
 // ==================== RESOURCES ====================
 async function loadResources(category = '') {
   const grid = document.getElementById('resourcesGrid');
@@ -344,11 +381,13 @@ async function loadResources(category = '') {
     grid.innerHTML = json.data.map(r => {
       const typeLabel = (r.type || 'document').toUpperCase();
       const date = r.createdAt ? new Date(r.createdAt).toLocaleDateString() : '';
+      const resourceUrl = safeResourceUrl(r.url);
       return `<div class="resource-card">
         <span class="resource-type">${typeLabel}</span>
         <h3>${escapeHtml(r.title)}</h3>
         <p>${escapeHtml(r.description)}</p>
         <div class="resource-meta">${r.author ? `By ${escapeHtml(r.author)} · ` : ''}${date}${r.category ? ` · ${r.category}` : ''}</div>
+        ${resourceUrl ? `<a class="resource-link" href="${escapeHtml(resourceUrl)}" target="_blank" rel="noopener noreferrer">Open resource <span aria-hidden="true">↗</span></a>` : ''}
       </div>`;
     }).join('');
   } catch (err) {
@@ -361,6 +400,16 @@ function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
+}
+
+function safeResourceUrl(value) {
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
 }
 
 document.getElementById('categoryFilter')?.addEventListener('change', (e) => loadResources(e.target.value));
@@ -382,7 +431,8 @@ document.getElementById('uploadForm')?.addEventListener('submit', async (e) => {
         description: form.description.value.trim(),
         category: form.category.value,
         type: form.type.value || 'document',
-        author: form.author.value.trim() || 'Anonymous'
+        author: form.author.value.trim() || 'Anonymous',
+        url: form.url.value.trim()
       })
     });
     const json = await res.json();
@@ -435,7 +485,10 @@ document.getElementById('contactForm')?.addEventListener('submit', async (e) => 
 
 // ==================== UI HELPERS ====================
 document.getElementById('menuToggle')?.addEventListener('click', () => {
-  document.getElementById('navLinks')?.classList.toggle('active');
+  const menu = document.getElementById('navLinks');
+  const toggle = document.getElementById('menuToggle');
+  const isOpen = menu?.classList.toggle('active');
+  toggle?.setAttribute('aria-expanded', String(Boolean(isOpen)));
 });
 
 document.getElementById('themeToggle')?.addEventListener('click', () => {
