@@ -24,6 +24,14 @@ const resourceSchema = new mongoose.Schema(
     author: {
       type: String,
       default: 'Anonymous'
+    },
+    url: {
+      type: String,
+      trim: true,
+      validate: {
+        validator: value => !value || /^https?:\/\/\S+$/i.test(value),
+        message: 'Resource URL must start with http:// or https://'
+      }
     }
   },
   { timestamps: true }

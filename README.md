@@ -1,8 +1,8 @@
 # 📚 EduHub – Global Educational Platform
 
-**A modern, beautiful, and scalable education platform** built to host courses, learning resources, communities, and more.
+**A responsive learning platform** for discovering courses, tracking progress, and sharing resource links.
 
-> Vision: Become one of the best education platforms in the world — clean design, powerful features, and accessible to everyone.
+> Vision: Make useful learning opportunities easier to discover and access.
 
 ---
 
@@ -11,9 +11,10 @@
 ### Frontend
 - Premium modern UI (Inter font, teal design system)
 - Fully responsive + Dark / Light mode
-- Hero, Features, Courses, Learning Paths, Resources, Community, Instructors, Contact
+- Course search and subject filters
+- Hero, Courses, Learning Paths, Resource Library, learner dashboard, Contact
 - Login / Register modal with role selection (Student / Instructor)
-- Student Dashboard (enrolled courses count, progress, certificates)
+- Student Dashboard (enrollments, completed courses, progress)
 
 ### Backend & API
 - **Authentication**
@@ -26,8 +27,14 @@
   - Enroll in courses
   - My enrollments
   - Progress tracking
-- **Resources Library** (community shared materials)
+- **Resources Library** (community listings with optional public HTTP(S) links)
 - **Contact form**
+
+---
+
+## Current scope
+
+EduHub is an early-stage platform. Resource submissions are listings and optional links; direct file uploads, course lesson playback, certificates, payments, discussion forums, and live classes are not implemented yet.
 
 ---
 
