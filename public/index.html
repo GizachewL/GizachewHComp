@@ -31,12 +31,71 @@
         <li><a href="#paths">Learning Paths</a></li>
         <li><a href="#resources">Resources</a></li>
         <li><a href="#community">Community</a></li>
-        <li><a href="#instructors">Instructors</a></li>
-        <li><a href="#contact" class="btn-nav">Get Started</a></li>
+        <li><a href="#dashboard" id="navDashboard" style="display:none;">Dashboard</a></li>
+        <li id="authButtons">
+          <button class="btn btn-sm btn-outline" id="loginBtn">Login</button>
+          <button class="btn btn-sm btn-primary" id="registerBtn">Sign Up</button>
+        </li>
+        <li id="userMenu" style="display:none;">
+          <span class="user-greeting" id="userGreeting"></span>
+          <button class="btn btn-sm btn-outline" id="logoutBtn">Logout</button>
+        </li>
         <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button></li>
       </ul>
     </div>
   </nav>
+
+  <!-- ========== AUTH MODAL ========== -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="register">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <h3>Welcome back</h3>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+        <p class="form-message" id="loginMessage"></p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" style="display:none;">
+        <h3>Create your account</h3>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Min 6 characters" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label>I want to</label>
+          <select name="role">
+            <option value="student">Learn (Student)</option>
+            <option value="instructor">Teach (Instructor)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        <p class="form-message" id="registerMessage"></p>
+      </form>
+    </div>
+  </div>
 
   <!-- ========== HERO ========== -->
   <section id="home" class="hero">
@@ -50,25 +109,13 @@
       </p>
       <div class="hero-cta">
         <a href="#courses" class="btn btn-primary">Explore Courses</a>
-        <a href="#resources" class="btn btn-outline">Browse Resources</a>
+        <button class="btn btn-outline" id="heroSignupBtn">Get Started Free</button>
       </div>
       <div class="hero-stats">
-        <div class="stat">
-          <strong>10K+</strong>
-          <span>Learners</span>
-        </div>
-        <div class="stat">
-          <strong>500+</strong>
-          <span>Courses</span>
-        </div>
-        <div class="stat">
-          <strong>50+</strong>
-          <span>Countries</span>
-        </div>
-        <div class="stat">
-          <strong>Free</strong>
-          <span>Access</span>
-        </div>
+        <div class="stat"><strong>10K+</strong><span>Learners</span></div>
+        <div class="stat"><strong>500+</strong><span>Courses</span></div>
+        <div class="stat"><strong>50+</strong><span>Countries</span></div>
+        <div class="stat"><strong>Free</strong><span>Access</span></div>
       </div>
     </div>
   </section>
@@ -122,7 +169,6 @@
         <h2>Popular Courses</h2>
         <p>Start learning today with our most loved courses.</p>
       </div>
-
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="tech">Technology</button>
@@ -130,10 +176,7 @@
         <button class="filter-btn" data-filter="business">Business</button>
         <button class="filter-btn" data-filter="language">Languages</button>
       </div>
-
-      <div class="courses-grid" id="coursesGrid">
-        <!-- Course cards injected by JS -->
-      </div>
+      <div class="courses-grid" id="coursesGrid"></div>
     </div>
   </section>
 
@@ -149,40 +192,28 @@
           <div class="path-number">01</div>
           <h3>Full-Stack Web Development</h3>
           <p>HTML → CSS → JavaScript → React → Node.js → Databases → Deployment</p>
-          <div class="path-meta">
-            <span>12 Courses</span>
-            <span>~6 months</span>
-          </div>
+          <div class="path-meta"><span>12 Courses</span><span>~6 months</span></div>
           <a href="#" class="path-link">Start Path →</a>
         </div>
         <div class="path-card">
           <div class="path-number">02</div>
           <h3>Data Science & AI</h3>
           <p>Python → Statistics → Machine Learning → Deep Learning → Projects</p>
-          <div class="path-meta">
-            <span>10 Courses</span>
-            <span>~8 months</span>
-          </div>
+          <div class="path-meta"><span>10 Courses</span><span>~8 months</span></div>
           <a href="#" class="path-link">Start Path →</a>
         </div>
         <div class="path-card">
           <div class="path-number">03</div>
           <h3>Digital Marketing</h3>
           <p>SEO → Content → Social Media → Analytics → Advertising → Strategy</p>
-          <div class="path-meta">
-            <span>8 Courses</span>
-            <span>~4 months</span>
-          </div>
+          <div class="path-meta"><span>8 Courses</span><span>~4 months</span></div>
           <a href="#" class="path-link">Start Path →</a>
         </div>
         <div class="path-card">
           <div class="path-number">04</div>
           <h3>English Mastery</h3>
           <p>Beginner → Intermediate → Advanced → Business English → Fluency</p>
-          <div class="path-meta">
-            <span>9 Courses</span>
-            <span>~5 months</span>
-          </div>
+          <div class="path-meta"><span>9 Courses</span><span>~5 months</span></div>
           <a href="#" class="path-link">Start Path →</a>
         </div>
       </div>
@@ -196,7 +227,6 @@
         <h2>Resource Library</h2>
         <p>Free educational materials shared by the community.</p>
       </div>
-
       <div class="filter-bar">
         <select id="categoryFilter">
           <option value="">All Categories</option>
@@ -209,12 +239,10 @@
         </select>
         <button class="btn btn-sm" id="refreshResources">Refresh</button>
       </div>
-
       <div class="resources-grid" id="resourcesGrid">
         <p class="loading">Loading resources...</p>
       </div>
 
-      <!-- Upload Form -->
       <div class="upload-section">
         <h3>Share Your Knowledge</h3>
         <p>Upload a resource and help thousands of learners.</p>
@@ -261,6 +289,38 @@
           <button type="submit" class="btn btn-primary">Submit Resource</button>
           <p class="form-message" id="uploadMessage"></p>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DASHBOARD (shown when logged in) ========== -->
+  <section id="dashboard" class="dashboard" style="display:none;">
+    <div class="container">
+      <div class="section-header">
+        <h2>My Dashboard</h2>
+        <p id="dashboardWelcome">Welcome back!</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3>📚 Enrolled Courses</h3>
+          <p class="dashboard-number">0</p>
+          <p>Start exploring courses to enroll.</p>
+        </div>
+        <div class="dashboard-card">
+          <h3>🏆 Certificates</h3>
+          <p class="dashboard-number">0</p>
+          <p>Complete courses to earn certificates.</p>
+        </div>
+        <div class="dashboard-card">
+          <h3>📈 Progress</h3>
+          <p class="dashboard-number">0%</p>
+          <p>Keep learning every day.</p>
+        </div>
+        <div class="dashboard-card">
+          <h3>⭐ Role</h3>
+          <p class="dashboard-role" id="dashboardRole">Student</p>
+          <p>Your current account type.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -327,7 +387,7 @@
     <div class="container">
       <h2>Ready to start learning?</h2>
       <p>Join EduHub today and unlock unlimited educational resources.</p>
-      <a href="#resources" class="btn btn-white">Get Started for Free</a>
+      <button class="btn btn-white" id="ctaSignupBtn">Get Started for Free</button>
     </div>
   </section>
 
