@@ -26,11 +26,12 @@ app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/resources', require('./routes/resourceRoutes'));
 app.use('/api/contact', require('./routes/contactRoutes'));
+app.use('/api/courses', require('./routes/courseRoutes'));
 
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// SPA fallback - serve index.html for any non-API route
+// SPA fallback
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
