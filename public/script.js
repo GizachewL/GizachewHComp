@@ -3,6 +3,7 @@ const API_BASE = '/api';
 
 // ==================== AUTH STATE ====================
 let currentUser = null;
+let myEnrollments = [];
 const token = localStorage.getItem('eduhub_token');
 
 async function checkAuth() {
@@ -14,6 +15,7 @@ async function checkAuth() {
     const json = await res.json();
     if (json.success) {
       currentUser = json.user;
+      await loadMyEnrollments();
     } else {
       localStorage.removeItem('eduhub_token');
     }
@@ -43,12 +45,48 @@ function updateAuthUI() {
       dashboardSection.style.display = 'block';
       document.getElementById('dashboardWelcome').textContent = `Welcome back, ${currentUser.name}!`;
       document.getElementById('dashboardRole').textContent = currentUser.role;
+      updateDashboardStats();
     }
   } else {
     if (authButtons) authButtons.style.display = 'flex';
     if (userMenu) userMenu.style.display = 'none';
     if (navDashboard) navDashboard.style.display = 'none';
     if (dashboardSection) dashboardSection.style.display = 'none';
+  }
+}
+
+function updateDashboardStats() {
+  const enrolledEl = document.querySelector('.dashboard-card:nth-child(1) .dashboard-number');
+  const certEl = document.querySelector('.dashboard-card:nth-child(2) .dashboard-number');
+  const progressEl = document.querySelector('.dashboard-card:nth-child(3) .dashboard-number');
+
+  if (enrolledEl) enrolledEl.textContent = myEnrollments.length;
+  if (certEl) {
+    const completed = myEnrollments.filter(e => e.status === 'completed' || e.progress >= 100).length;
+    certEl.textContent = completed;
+  }
+  if (progressEl) {
+    if (myEnrollments.length === 0) {
+      progressEl.textContent = '0%';
+    } else {
+      const avg = Math.round(myEnrollments.reduce((sum, e) => sum + (e.progress || 0), 0) / myEnrollments.length);
+      progressEl.textContent = avg + '%';
+    }
+  }
+}
+
+async function loadMyEnrollments() {
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE}/courses/my/enrollments`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const json = await res.json();
+    if (json.success) {
+      myEnrollments = json.data || [];
+    }
+  } catch (e) {
+    console.error('Failed to load enrollments', e);
   }
 }
 
@@ -110,6 +148,7 @@ loginForm?.addEventListener('submit', async (e) => {
     if (json.success) {
       localStorage.setItem('eduhub_token', json.token);
       currentUser = json.user;
+      await loadMyEnrollments();
       msg.textContent = '✓ Login successful!';
       msg.className = 'form-message success';
       setTimeout(() => { closeAuthModal(); updateAuthUI(); }, 800);
@@ -164,48 +203,130 @@ registerForm?.addEventListener('submit', async (e) => {
 document.getElementById('logoutBtn')?.addEventListener('click', () => {
   localStorage.removeItem('eduhub_token');
   currentUser = null;
+  myEnrollments = [];
   updateAuthUI();
 });
 
-// ==================== SAMPLE COURSES ====================
-const coursesData = [
-  { id: 1, title: "Introduction to Web Development", description: "Learn HTML, CSS and JavaScript from scratch and build real websites.", category: "tech", level: "Beginner", duration: "8 weeks", icon: "💻" },
-  { id: 2, title: "Python for Data Science", description: "Master Python, Pandas, NumPy and start your data science journey.", category: "tech", level: "Intermediate", duration: "10 weeks", icon: "🐍" },
-  { id: 3, title: "Digital Marketing Fundamentals", description: "SEO, social media, content marketing and analytics essentials.", category: "business", level: "Beginner", duration: "6 weeks", icon: "📈" },
-  { id: 4, title: "English for Professionals", description: "Improve your business English communication skills.", category: "language", level: "Intermediate", duration: "12 weeks", icon: "🗣️" },
-  { id: 5, title: "Machine Learning Basics", description: "Understand core ML algorithms and build your first models.", category: "tech", level: "Advanced", duration: "14 weeks", icon: "🤖" },
-  { id: 6, title: "Biology Fundamentals", description: "Explore the living world — cells, genetics, ecosystems and more.", category: "science", level: "Beginner", duration: "8 weeks", icon: "🧬" },
-  { id: 7, title: "Financial Literacy", description: "Personal finance, investing, budgeting and money management.", category: "business", level: "Beginner", duration: "5 weeks", icon: "💰" },
-  { id: 8, title: "Spanish for Beginners", description: "Start speaking Spanish with practical everyday conversations.", category: "language", level: "Beginner", duration: "10 weeks", icon: "🇪🇸" }
+// ==================== COURSES ====================
+const fallbackCourses = [
+  { _id: 'demo1', title: "Introduction to Web Development", description: "Learn HTML, CSS and JavaScript from scratch and build real websites.", category: "tech", level: "Beginner", durationWeeks: 8, icon: "💻" },
+  { _id: 'demo2', title: "Python for Data Science", description: "Master Python, Pandas, NumPy and start your data science journey.", category: "tech", level: "Intermediate", durationWeeks: 10, icon: "🐍" },
+  { _id: 'demo3', title: "Digital Marketing Fundamentals", description: "SEO, social media, content marketing and analytics essentials.", category: "business", level: "Beginner", durationWeeks: 6, icon: "📈" },
+  { _id: 'demo4', title: "English for Professionals", description: "Improve your business English communication skills.", category: "language", level: "Intermediate", durationWeeks: 12, icon: "🗣️" },
+  { _id: 'demo5', title: "Machine Learning Basics", description: "Understand core ML algorithms and build your first models.", category: "tech", level: "Advanced", durationWeeks: 14, icon: "🤖" },
+  { _id: 'demo6', title: "Biology Fundamentals", description: "Explore the living world — cells, genetics, ecosystems and more.", category: "science", level: "Beginner", durationWeeks: 8, icon: "🧬" },
+  { _id: 'demo7', title: "Financial Literacy", description: "Personal finance, investing, budgeting and money management.", category: "business", level: "Beginner", durationWeeks: 5, icon: "💰" },
+  { _id: 'demo8', title: "Spanish for Beginners", description: "Start speaking Spanish with practical everyday conversations.", category: "language", level: "Beginner", durationWeeks: 10, icon: "🇪🇸" }
 ];
 
-function renderCourses(filter = 'all') {
+const categoryIcons = {
+  tech: '💻', science: '🧬', business: '📈', language: '🗣️', math: '📐', history: '📜', other: '📚'
+};
+
+async function loadCourses(filter = 'all') {
   const grid = document.getElementById('coursesGrid');
   if (!grid) return;
-  const filtered = filter === 'all' ? coursesData : coursesData.filter(c => c.category === filter);
-  grid.innerHTML = filtered.map(course => `
-    <div class="course-card" data-category="${course.category}">
-      <div class="course-image">${course.icon}</div>
-      <div class="course-body">
-        <span class="course-category">${course.category}</span>
-        <h3>${course.title}</h3>
-        <p>${course.description}</p>
-        <div class="course-meta">
-          <span>${course.duration}</span>
-          <span class="course-level">${course.level}</span>
+
+  grid.innerHTML = '<p class="loading">Loading courses...</p>';
+
+  let courses = [];
+  try {
+    const query = filter !== 'all' ? `?category=${filter}` : '';
+    const res = await fetch(`${API_BASE}/courses${query}`);
+    const json = await res.json();
+    if (json.success && json.data && json.data.length > 0) {
+      courses = json.data;
+    } else {
+      courses = filter === 'all' ? fallbackCourses : fallbackCourses.filter(c => c.category === filter);
+    }
+  } catch (e) {
+    courses = filter === 'all' ? fallbackCourses : fallbackCourses.filter(c => c.category === filter);
+  }
+
+  if (courses.length === 0) {
+    grid.innerHTML = '<p class="empty-state">No courses found in this category.</p>';
+    return;
+  }
+
+  grid.innerHTML = courses.map(course => {
+    const icon = categoryIcons[course.category] || '📚';
+    const duration = course.durationWeeks ? `${course.durationWeeks} weeks` : (course.duration || '');
+    const isEnrolled = myEnrollments.some(e => e.course && (e.course._id === course._id || e.course === course._id));
+    const isDemo = String(course._id).startsWith('demo');
+
+    return `
+      <div class="course-card" data-category="${course.category}">
+        <div class="course-image">${icon}</div>
+        <div class="course-body">
+          <span class="course-category">${course.category}</span>
+          <h3>${escapeHtml(course.title)}</h3>
+          <p>${escapeHtml(course.description)}</p>
+          <div class="course-meta">
+            <span>${duration}</span>
+            <span class="course-level">${course.level || 'Beginner'}</span>
+          </div>
+          <div style="margin-top: 16px;">
+            ${isEnrolled
+              ? `<button class="btn btn-sm btn-outline" disabled>Enrolled ✓</button>`
+              : `<button class="btn btn-sm btn-primary enroll-btn" data-id="${course._id}" ${isDemo ? 'disabled title="Demo course - create real courses as instructor"' : ''}>
+                  ${isDemo ? 'Demo' : 'Enroll Now'}
+                </button>`
+            }
+          </div>
         </div>
-      </div>
-    </div>`).join('');
+      </div>`;
+  }).join('');
+
+  // Attach enroll handlers
+  document.querySelectorAll('.enroll-btn:not([disabled])').forEach(btn => {
+    btn.addEventListener('click', () => enrollInCourse(btn.dataset.id, btn));
+  });
+}
+
+async function enrollInCourse(courseId, btn) {
+  if (!currentUser) {
+    openAuthModal('login');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Enrolling...';
+
+  try {
+    const res = await fetch(`${API_BASE}/courses/${courseId}/enroll`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${localStorage.getItem('eduhub_token')}`
+      }
+    });
+    const json = await res.json();
+
+    if (json.success) {
+      btn.textContent = 'Enrolled ✓';
+      btn.classList.remove('btn-primary');
+      btn.classList.add('btn-outline');
+      await loadMyEnrollments();
+      updateDashboardStats();
+    } else {
+      alert(json.message || 'Could not enroll');
+      btn.disabled = false;
+      btn.textContent = 'Enroll Now';
+    }
+  } catch (err) {
+    alert('Error enrolling. Please try again.');
+    btn.disabled = false;
+    btn.textContent = 'Enroll Now';
+  }
 }
 
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    renderCourses(btn.dataset.filter);
+    loadCourses(btn.dataset.filter);
   });
 });
-renderCourses();
 
 // ==================== RESOURCES ====================
 async function loadResources(category = '') {
@@ -244,7 +365,6 @@ function escapeHtml(text) {
 
 document.getElementById('categoryFilter')?.addEventListener('change', (e) => loadResources(e.target.value));
 document.getElementById('refreshResources')?.addEventListener('click', () => loadResources(document.getElementById('categoryFilter')?.value || ''));
-loadResources();
 
 // Upload resource
 document.getElementById('uploadForm')?.addEventListener('submit', async (e) => {
@@ -347,3 +467,5 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Init
 checkAuth();
+loadCourses();
+loadResources();
