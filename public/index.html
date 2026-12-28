@@ -3,78 +3,200 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="EduHub - Global Educational Platform. Learn, Share, and Grow Together.">
-  <meta name="theme-color" content="#10b981">
-  <title>EduHub - Global Learning Platform</title>
+  <meta name="description" content="EduHub - The modern global educational platform. Learn anything, share knowledge, and grow with a worldwide community.">
+  <meta name="theme-color" content="#0f766e">
+  <title>EduHub – Learn Without Limits</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>📚</text></svg>">
 </head>
 <body>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container">
-      <div class="nav-wrapper">
-        <a href="#" class="logo">📚 EduHub</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#resources">Resources</a></li>
-          <li><a href="#upload">Upload</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button></li>
-        </ul>
-      </div>
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-icon">📚</span>
+        <span class="logo-text">EduHub</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#paths">Learning Paths</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#instructors">Instructors</a></li>
+        <li><a href="#contact" class="btn-nav">Get Started</a></li>
+        <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button></li>
+      </ul>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- ========== HERO ========== -->
   <section id="home" class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <h1 class="fade-in">Learn Without Limits</h1>
-        <p class="fade-in-delayed">The Global Educational Platform for Everyone</p>
-        <p class="hero-description fade-in-delayed-2">Access thousands of resources, share your knowledge, and grow together with learners worldwide.</p>
-        <div class="hero-buttons fade-in-delayed-3">
-          <a href="#resources" class="btn btn-primary">Explore Resources</a>
-          <a href="#upload" class="btn btn-secondary">Share Knowledge</a>
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">🌍 Global Learning Platform</div>
+      <h1>Learn Without<br><span class="gradient-text">Limits</span></h1>
+      <p class="hero-subtitle">
+        Access world-class courses, share knowledge, join a global community of learners and educators.
+        Education for everyone, everywhere.
+      </p>
+      <div class="hero-cta">
+        <a href="#courses" class="btn btn-primary">Explore Courses</a>
+        <a href="#resources" class="btn btn-outline">Browse Resources</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>10K+</strong>
+          <span>Learners</span>
+        </div>
+        <div class="stat">
+          <strong>500+</strong>
+          <span>Courses</span>
+        </div>
+        <div class="stat">
+          <strong>50+</strong>
+          <span>Countries</span>
+        </div>
+        <div class="stat">
+          <strong>Free</strong>
+          <span>Access</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section id="features" class="features">
+  <!-- ========== FEATURES ========== -->
+  <section class="features" id="features">
     <div class="container">
-      <h2>Why Choose EduHub?</h2>
+      <div class="section-header">
+        <h2>Why EduHub?</h2>
+        <p>Everything you need to learn, teach, and grow — in one beautiful platform.</p>
+      </div>
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon">📖</div>
-          <h3>Comprehensive Resources</h3>
-          <p>Access educational materials including PDFs, videos, presentations, code, and more.</p>
+          <div class="feature-icon">🎓</div>
+          <h3>World-Class Courses</h3>
+          <p>Structured courses from beginner to advanced across technology, science, business, languages and more.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🌍</div>
+          <div class="feature-icon">📚</div>
+          <h3>Rich Resource Library</h3>
+          <p>Share and discover PDFs, videos, code, presentations, notes and educational materials from the community.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗺️</div>
+          <h3>Learning Paths</h3>
+          <p>Follow curated learning journeys designed to take you from zero to mastery in any field.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
           <h3>Global Community</h3>
-          <p>Connect with learners and educators from around the world.</p>
+          <p>Connect with learners and educators worldwide. Ask questions, share insights, grow together.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">⬆️</div>
-          <h3>Easy Sharing</h3>
-          <p>Upload and share your knowledge instantly with the community.</p>
+          <div class="feature-icon">🏆</div>
+          <h3>Certificates</h3>
+          <p>Earn verifiable certificates upon course completion to showcase your skills.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Learn Anywhere</h3>
+          <p>Fully responsive design. Study on desktop, tablet or mobile — anytime, anywhere.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Resources Section -->
+  <!-- ========== COURSES ========== -->
+  <section id="courses" class="courses">
+    <div class="container">
+      <div class="section-header">
+        <h2>Popular Courses</h2>
+        <p>Start learning today with our most loved courses.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="tech">Technology</button>
+        <button class="filter-btn" data-filter="science">Science</button>
+        <button class="filter-btn" data-filter="business">Business</button>
+        <button class="filter-btn" data-filter="language">Languages</button>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Course cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LEARNING PATHS ========== -->
+  <section id="paths" class="paths">
+    <div class="container">
+      <div class="section-header">
+        <h2>Learning Paths</h2>
+        <p>Structured journeys to master a skill from beginner to expert.</p>
+      </div>
+      <div class="paths-grid">
+        <div class="path-card">
+          <div class="path-number">01</div>
+          <h3>Full-Stack Web Development</h3>
+          <p>HTML → CSS → JavaScript → React → Node.js → Databases → Deployment</p>
+          <div class="path-meta">
+            <span>12 Courses</span>
+            <span>~6 months</span>
+          </div>
+          <a href="#" class="path-link">Start Path →</a>
+        </div>
+        <div class="path-card">
+          <div class="path-number">02</div>
+          <h3>Data Science & AI</h3>
+          <p>Python → Statistics → Machine Learning → Deep Learning → Projects</p>
+          <div class="path-meta">
+            <span>10 Courses</span>
+            <span>~8 months</span>
+          </div>
+          <a href="#" class="path-link">Start Path →</a>
+        </div>
+        <div class="path-card">
+          <div class="path-number">03</div>
+          <h3>Digital Marketing</h3>
+          <p>SEO → Content → Social Media → Analytics → Advertising → Strategy</p>
+          <div class="path-meta">
+            <span>8 Courses</span>
+            <span>~4 months</span>
+          </div>
+          <a href="#" class="path-link">Start Path →</a>
+        </div>
+        <div class="path-card">
+          <div class="path-number">04</div>
+          <h3>English Mastery</h3>
+          <p>Beginner → Intermediate → Advanced → Business English → Fluency</p>
+          <div class="path-meta">
+            <span>9 Courses</span>
+            <span>~5 months</span>
+          </div>
+          <a href="#" class="path-link">Start Path →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESOURCES ========== -->
   <section id="resources" class="resources">
     <div class="container">
-      <h2>Browse Resources</h2>
+      <div class="section-header">
+        <h2>Resource Library</h2>
+        <p>Free educational materials shared by the community.</p>
+      </div>
+
       <div class="filter-bar">
         <select id="categoryFilter">
           <option value="">All Categories</option>
@@ -87,60 +209,54 @@
         </select>
         <button class="btn btn-sm" id="refreshResources">Refresh</button>
       </div>
+
       <div class="resources-grid" id="resourcesGrid">
-        <!-- Resources loaded dynamically from API -->
         <p class="loading">Loading resources...</p>
       </div>
-    </div>
-  </section>
 
-  <!-- Upload Section -->
-  <section id="upload" class="upload">
-    <div class="container">
-      <h2>Share Your Knowledge</h2>
-      <div class="upload-container">
-        <div class="upload-info">
-          <div class="upload-icon">📤</div>
-          <h3>Contribute a Resource</h3>
-          <p>Fill in the details below. Your resource will appear in the community library after submission.</p>
-        </div>
-
+      <!-- Upload Form -->
+      <div class="upload-section">
+        <h3>Share Your Knowledge</h3>
+        <p>Upload a resource and help thousands of learners.</p>
         <form class="upload-form" id="uploadForm">
-          <div class="form-group">
-            <label for="title">Resource Title *</label>
-            <input type="text" id="title" name="title" placeholder="Enter title" required>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="title">Title *</label>
+              <input type="text" id="title" name="title" placeholder="Resource title" required>
+            </div>
+            <div class="form-group">
+              <label for="category">Category *</label>
+              <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option value="science">Science</option>
+                <option value="math">Mathematics</option>
+                <option value="tech">Technology</option>
+                <option value="language">Language</option>
+                <option value="history">History</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="category">Category *</label>
-            <select id="category" name="category" required>
-              <option value="">Select category</option>
-              <option value="science">Science</option>
-              <option value="math">Mathematics</option>
-              <option value="tech">Technology</option>
-              <option value="language">Language</option>
-              <option value="history">History</option>
-              <option value="other">Other</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="type">Type</label>
-            <select id="type" name="type">
-              <option value="document">Document</option>
-              <option value="pdf">PDF</option>
-              <option value="video">Video</option>
-              <option value="code">Code</option>
-              <option value="presentation">Presentation</option>
-              <option value="image">Image</option>
-              <option value="other">Other</option>
-            </select>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type" name="type">
+                <option value="document">Document</option>
+                <option value="pdf">PDF</option>
+                <option value="video">Video</option>
+                <option value="code">Code</option>
+                <option value="presentation">Presentation</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="author">Your Name</label>
+              <input type="text" id="author" name="author" placeholder="Anonymous">
+            </div>
           </div>
           <div class="form-group">
             <label for="description">Description *</label>
-            <textarea id="description" name="description" placeholder="Describe your resource" rows="4" required></textarea>
-          </div>
-          <div class="form-group">
-            <label for="author">Your Name (optional)</label>
-            <input type="text" id="author" name="author" placeholder="Anonymous">
+            <textarea id="description" name="description" rows="3" placeholder="Describe the resource..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary">Submit Resource</button>
           <p class="form-message" id="uploadMessage"></p>
@@ -149,22 +265,94 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- ========== COMMUNITY ========== -->
+  <section id="community" class="community">
+    <div class="container">
+      <div class="section-header">
+        <h2>Join the Community</h2>
+        <p>Learn together with thousands of students and educators worldwide.</p>
+      </div>
+      <div class="community-grid">
+        <div class="community-card">
+          <div class="community-icon">💬</div>
+          <h3>Discussion Forums</h3>
+          <p>Ask questions, share solutions, and help others in subject-specific forums.</p>
+        </div>
+        <div class="community-card">
+          <div class="community-icon">👥</div>
+          <h3>Study Groups</h3>
+          <p>Form or join study groups for accountability and collaborative learning.</p>
+        </div>
+        <div class="community-card">
+          <div class="community-icon">📅</div>
+          <h3>Live Events</h3>
+          <p>Attend webinars, workshops and live Q&A sessions with experts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INSTRUCTORS ========== -->
+  <section id="instructors" class="instructors">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Instructors</h2>
+        <p>Learn from passionate educators around the world.</p>
+      </div>
+      <div class="instructors-grid">
+        <div class="instructor-card">
+          <div class="instructor-avatar">GH</div>
+          <h3>Gizachew H.</h3>
+          <p class="instructor-role">Founder & Lead Educator</p>
+          <p>Passionate about making quality education accessible to everyone.</p>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">AM</div>
+          <h3>Coming Soon</h3>
+          <p class="instructor-role">Guest Instructors</p>
+          <p>We are onboarding expert instructors from different fields.</p>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">+</div>
+          <h3>Become an Instructor</h3>
+          <p class="instructor-role">Share Your Knowledge</p>
+          <p>Join us and teach thousands of students worldwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA BANNER ========== -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Ready to start learning?</h2>
+      <p>Join EduHub today and unlock unlimited educational resources.</p>
+      <a href="#resources" class="btn btn-white">Get Started for Free</a>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
   <section id="contact" class="contact">
     <div class="container">
-      <h2>Get In Touch</h2>
-      <div class="contact-content">
+      <div class="section-header">
+        <h2>Get In Touch</h2>
+        <p>Have questions, ideas, or want to collaborate? We’d love to hear from you.</p>
+      </div>
+      <div class="contact-wrapper">
         <div class="contact-info">
           <div class="info-item">
-            <h3>📧 Email</h3>
+            <strong>📧 Email</strong>
             <a href="mailto:gizachew599@gmail.com">gizachew599@gmail.com</a>
           </div>
           <div class="info-item">
-            <h3>💡 About</h3>
-            <p>Have questions, suggestions, or want to collaborate? Send us a message!</p>
+            <strong>🌍 Location</strong>
+            <span>Global • Online First</span>
+          </div>
+          <div class="info-item">
+            <strong>💡 Mission</strong>
+            <span>Making quality education free and accessible to all.</span>
           </div>
         </div>
-
         <form class="contact-form" id="contactForm">
           <div class="form-group">
             <input type="text" name="name" placeholder="Your Name" required>
@@ -182,10 +370,32 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- ========== FOOTER ========== -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2026 EduHub. Making education accessible to all.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">📚 EduHub</div>
+          <p>Empowering learners worldwide with free, high-quality education.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Platform</h4>
+          <a href="#courses">Courses</a>
+          <a href="#paths">Learning Paths</a>
+          <a href="#resources">Resources</a>
+          <a href="#community">Community</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="#instructors">Instructors</a>
+          <a href="#contact">Contact</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 EduHub. Made with ❤️ by Gizachew H. • Education for everyone.</p>
+      </div>
     </div>
   </footer>
 
