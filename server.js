@@ -22,6 +22,7 @@ if (process.env.NODE_ENV === 'development') {
 }
 
 // API Routes
+app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/resources', require('./routes/resourceRoutes'));
 app.use('/api/contact', require('./routes/contactRoutes'));
