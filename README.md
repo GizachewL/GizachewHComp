@@ -6,77 +6,101 @@
 
 ---
 
-## ✨ Current Features
+## ✨ Current Features (v2)
 
-- **Premium Modern UI** – Clean, responsive, dark-mode ready design
-- **Course Catalog** – Browse courses by category and level
-- **Learning Paths** – Structured learning journeys
-- **Resource Library** – Share and discover documents, PDFs, videos, code, presentations
-- **Community Section** – Connect with learners and educators
-- **Instructor Showcase**
-- **Contact & Contribution forms**
-- **Dark / Light mode toggle**
-- Full mobile responsiveness
+### Frontend
+- Premium modern UI (Inter font, teal design system)
+- Fully responsive + Dark / Light mode
+- Hero, Features, Courses, Learning Paths, Resources, Community, Instructors, Contact
+- Login / Register modal with role selection (Student / Instructor)
+- Student Dashboard (enrolled courses count, progress, certificates)
+
+### Backend & API
+- **Authentication**
+  - Register / Login with JWT
+  - Password hashing (bcrypt)
+  - Roles: `student` | `instructor` | `admin`
+- **Courses**
+  - List, create, update, delete courses
+  - Category & level filtering
+  - Enroll in courses
+  - My enrollments
+  - Progress tracking
+- **Resources Library** (community shared materials)
+- **Contact form**
+
+---
 
 ## 🛠️ Tech Stack
 
-| Layer      | Technology                  |
-|------------|-----------------------------|
-| Frontend   | HTML5, CSS3, Vanilla JS     |
-| Backend    | Node.js + Express           |
-| Database   | MongoDB + Mongoose          |
-| Styling    | Custom modern CSS           |
+| Layer      | Technology                          |
+|------------|-------------------------------------|
+| Frontend   | HTML5, CSS3, Vanilla JS             |
+| Backend    | Node.js + Express                   |
+| Database   | MongoDB + Mongoose                  |
+| Auth       | JWT + bcryptjs                      |
+
+---
 
 ## 🚀 Getting Started
 
 ```bash
-# Clone the repository
+# Clone
 git clone https://github.com/GizachewL/GizachewHComp.git
 cd GizachewHComp
 
 # Install dependencies
 npm install
 
-# Create .env file
+# Environment
 cp .env.example .env
-# Then edit .env and add your MongoDB URI
+# Edit .env → set MONGO_URI and JWT_SECRET
 
-# Run in development
+# Run
 npm run dev
-
-# Or production
-npm start
 ```
 
-Open http://localhost:5000
+Open → http://localhost:5000
 
-## 📁 Project Structure
+---
 
-```
-GizachewHComp/
-├── public/                 # Frontend (HTML, CSS, JS)
-│   ├── index.html
-│   ├── styles.css
-│   └── script.js
-├── models/                 # Mongoose models
-├── controllers/            # Route controllers
-├── routes/                 # API routes
-├── config/                 # Database config
-├── server.js               # Entry point
-└── package.json
-```
+## 📡 Main API Endpoints
 
-## 🗺️ Roadmap (Next Levels)
+### Auth
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET  /api/auth/me` (protected)
 
-- [ ] Full Course & Lesson models + video embedding
-- [ ] User authentication (JWT / OAuth)
-- [ ] Student & Instructor dashboards
-- [ ] Progress tracking & certificates
-- [ ] Quizzes & assignments
+### Courses
+- `GET    /api/courses`
+- `GET    /api/courses/:id`
+- `POST   /api/courses` (instructor/admin)
+- `POST   /api/courses/:id/enroll` (protected)
+- `GET    /api/courses/my/enrollments` (protected)
+- `PUT    /api/courses/enrollments/:id/progress` (protected)
+
+### Resources
+- `GET  /api/resources`
+- `POST /api/resources`
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Modern UI + Dark mode
+- [x] Authentication (Register / Login + Roles)
+- [x] Course system + Enrollment + Progress
+- [x] Resource library
+- [x] Student Dashboard (basic)
+- [ ] Real video lessons & course player
+- [ ] Certificate generation
+- [ ] Quizzes & Assignments
+- [ ] Instructor dashboard (create/manage courses from UI)
 - [ ] Payment integration (Stripe)
 - [ ] AI learning assistant
 - [ ] Live classes / discussion forums
-- [ ] Multi-language support
+
+---
 
 ## 👤 Author
 
